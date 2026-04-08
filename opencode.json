@@ -1,0 +1,96 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  
+  "instructions": [
+    "AGENTS.md",
+    ".opencode/rules/plan-first-workflow.md",
+    ".opencode/rules/quality-gates.md",
+    ".opencode/rules/verification-protocol.md"
+  ],
+  
+  "permission": {
+    "edit": "ask",
+    "bash": "ask",
+    "webfetch": "allow"
+  },
+  
+  "agent": {
+    "proofreader": {
+      "description": "专业校对助手 - 检查错别字、语法、语气，确保商业语调专业严谨",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/proofreader.md}",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      }
+    },
+    "project-reviewer": {
+      "description": "项目评审专家 - 审查项目的创新性、可行性、商业模式、痛点分析和逻辑一致性",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/project-reviewer.md}",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      }
+    },
+    "slide-auditor": {
+      "description": "路演PPT视觉审查专家 - 检查留白、排版溢出、视觉质量",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/slide-auditor.md}",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      }
+    },
+    "verifier": {
+      "description": "物理验证官 - 编译文件，测试代码/排版文件编译状态",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/verifier.md}",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": true
+      }
+    }
+  },
+  
+  "command": {
+    "market-research": {
+      "template": "Conduct a structured market research and competitor analysis on: $ARGUMENTS. Follow the workflow in .opencode/commands/market-research/COMMAND.md",
+      "description": "市场调研与竞品分析"
+    },
+    "project-ideation": {
+      "template": "Generate project ideas, pain points, and lean canvas for: $ARGUMENTS. Follow the workflow in .opencode/commands/project-ideation/COMMAND.md",
+      "description": "大创项目创意与选题头脑风暴"
+    },
+    "generate-outline": {
+      "template": "Generate a detailed outline for the business proposal: $ARGUMENTS. Follow the workflow in .opencode/commands/generate-outline/COMMAND.md",
+      "description": "生成项目大纲并进行专家红蓝博弈迭代"
+    },
+    "draft-proposal": {
+      "template": "Draft the business proposal section by section: $ARGUMENTS. Follow the workflow in .opencode/commands/draft-proposal/COMMAND.md",
+      "description": "根据大纲逐节生成商业计划书正文，并自动合并"
+    },
+    "revise-proposal": {
+      "template": "Revise the draft proposal using expert loop: $ARGUMENTS. Follow the workflow in .opencode/commands/revise-proposal/COMMAND.md",
+      "description": "对初稿进行专家级评审并生成完整的修订稿正文"
+    },
+    "generate-slides": {
+      "template": "Extract core logic from the business proposal and generate standalone HTML slides: $ARGUMENTS. Follow the workflow in .opencode/commands/generate-slides/COMMAND.md",
+      "description": "基于商业计划书内容自动生成路演 PPT (Standalone HTML 格式)"
+    },
+    "review-application": {
+      "template": "Review the business plan or application: $ARGUMENTS. Follow the workflow in .opencode/commands/review-application/COMMAND.md",
+      "description": "商业计划书/大创申报书评审打分"
+    },
+    "proofread": {
+      "template": "Proofread the file: $ARGUMENTS. Follow the workflow in .opencode/commands/proofread/COMMAND.md",
+      "description": "商业计划书/PPT排版与语病校对"
+    }
+  },
+  
+  "mcp": {}
+}
